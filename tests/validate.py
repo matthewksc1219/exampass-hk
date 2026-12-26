@@ -12,8 +12,8 @@ with open(os.path.join(ROOT, "questions.json"), encoding="utf-8") as f:
     data = json.load(f)
 
 subjects = data.get("subjects", [])
-if len(subjects) != 21:
-    errors.append(f"subjects={len(subjects)} expected 21")
+if len(subjects) != 25:
+    errors.append(f"subjects={len(subjects)} expected 25")
 
 total = 0
 ids = set()
@@ -22,8 +22,9 @@ for s in subjects:
         errors.append(f"duplicate subject id {s['id']}")
     ids.add(s["id"])
     qs = s.get("questions", [])
-    if len(qs) < 10:
-        errors.append(f"{s['id']} questions={len(qs)} expected >=10")
+    minimum = 15 if s["id"] in ("property", "gas", "tourguide", "window") else 50
+    if len(qs) < minimum:
+        errors.append(f"{s['id']} questions={len(qs)} expected >={minimum}")
     total += len(qs)
     for i, q in enumerate(qs):
         if not q.get("q") or not q.get("explain"):
@@ -33,8 +34,10 @@ for s in subjects:
             errors.append(f"{s['id']}#{i} options not 4 distinct")
         if q.get("answer") not in (0, 1, 2, 3):
             errors.append(f"{s['id']}#{i} bad answer {q.get('answer')}")
+        if q.get("difficulty") not in (1, 2, 3):
+            errors.append(f"{s['id']}#{i} bad difficulty {q.get('difficulty')}")
 
-for name in ["index.html", "styles.css", "app.js", "sw.js", "manifest.webmanifest",
+for name in ["index.html", "styles.css", "app.js", "features.js", "sw.js", "manifest.webmanifest",
              "README.md", "LICENSE", "version.json", "icon.svg",
              "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"]:
     if not os.path.exists(os.path.join(ROOT, name)):
@@ -59,6 +62,9 @@ for dirpath, _, files in os.walk(ROOT):
                 if re.search(pat, text):
                     errors.append(f"secret pattern {pat} in {fn}")
 
+stems = [q["q"] for s in subjects for q in s["questions"]]
+if len(stems) != len(set(stems)):
+    errors.append(f"duplicate question stems: {len(stems)-len(set(stems))}")
 print(f"subjects={len(subjects)} questions={total}")
 for s in subjects:
     print(f"  {s['id']}: {len(s['questions'])}")

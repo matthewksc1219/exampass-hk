@@ -1,9 +1,10 @@
-const CACHE = "exampass-hk-v1.0.0";
+const CACHE = "exampass-hk-v1.4.0";
 const ASSETS = [
   ".",
   "index.html",
   "styles.css",
   "app.js",
+  "features.js",
   "questions.json",
   "manifest.webmanifest",
   "icons/icon-192.png",

@@ -37,7 +37,7 @@
     <div class="hero">
       <p class="eyebrow" data-i="heroEyebrow">免費・免登入・冇廣告</p>
       <h1 data-i="heroTitle">香港考牌，逐科練到熟</h1>
-      <p data-i="heroSub">21 科原創練習題，答完即睇解析；計時模擬、錯題重做、進度自動保存。</p>
+      <p data-i="heroSub">原創練習題，答完即睇解析；計時模擬、錯題重做、進度自動保存。</p>
       <div class="hero-stats">
         <div><strong id="statSubjects">21</strong><span data-i="statSubjects">科試卷</span></div>
         <div><strong id="statQuestions">210</strong><span data-i="statQuestions">條原創題</span></div>
@@ -49,6 +49,7 @@
       </div>
     </div>
     <div id="continueBox"></div>
+    <div id="dailyBox"></div>
     <h2 data-i="hotTitle">熱門考牌</h2>
     <div class="grid" id="hotGrid"></div>
     <h2 data-i="howTitle">點樣開始備考？</h2>
@@ -79,6 +80,8 @@
       <p id="todayTip"></p>
       <button class="primary" id="todayBtn" type="button" data-i="todayBtn">開始今日練習</button>
     </div>
+    <div id="planBox"></div>
+    <div id="masteryBox"></div>
     <div class="card">
       <h2 data-i="checkTitle">考綱核對清單</h2>
       <div id="checkList"></div>
@@ -87,9 +90,14 @@
       <h2 data-i="weakTitle">弱項一覽</h2>
       <div id="weakList"></div>
     </div>
+    <div id="syllabusBox"></div>
+    <div id="toolsBox"></div>
+    <div id="aiBox"></div>
+    <div id="badgeBox"></div>
     <div class="card">
       <h2 data-i="logTitle">修訂日誌</h2>
       <ul class="log">
+        <li><strong>v1.4.0（2026-12-26）</strong><span>全部加強功能：題庫擴充、診斷計劃、掌握度同間隔重溫、全真模擬、AI 教練（自帶 Key）、實用工具、新增科目、每日一題、成就徽章、離線題包、進度匯出匯入。</span></li>
         <li><strong>v1.0.0（2026-12-26）</strong><span data-i="log1">公開 PWA 版：21 科共 210 條原創題、計時模擬、錯題簿、三語介面、可加到主畫面離線溫習。</span></li>
       </ul>
       <p class="note" data-i="logNote">考綱如有更新，會喺度記錄核實日期同官方來源；未核實嘅消息唔會當事實公布。</p>
@@ -139,10 +147,11 @@
       <button id="installBtn" type="button" hidden data-i="installBtn">安裝到主畫面</button>
       <p class="note" data-i="offlineNote">首次開啟需要網絡；載入後基本版面同題庫可離線溫習。進度只存你部裝置，唔上傳、唔追蹤。</p>
     </div>
+    <div id="dataBox"></div>
     <div class="card">
       <h2 data-i="aboutTitle">關於</h2>
       <p data-i="aboutText">《考牌通 ExamPass HK》（工作名，商標未正式查冊）係免費開源練習工具，任何人可用，冇廣告。非官方網站，同任何主辦機構無關；題目原創，考綱同安排以官方公布為準。</p>
-      <p><a href="https://github.com/matthewksc1219/exampass-hk" target="_blank" rel="noopener">GitHub</a> · <span data-i="version">版本</span> v1.0.0</p>
+      <p><a href="https://github.com/matthewksc1219/exampass-hk" target="_blank" rel="noopener">GitHub</a> · <span data-i="version">版本</span> v1.4.0</p>
       <button id="resetBtn" class="danger" type="button" data-i="reset">清除所有進度</button>
     </div>
   </section>
@@ -174,5 +183,6 @@
 </div>
 
 <script src="app.js"></script>
+<script src="features.js"></script>
 </body>
 </html>
