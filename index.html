@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>考牌通 ExamPass HK｜免費香港考牌模擬試題</title>
+<meta name="description" content="免費香港考牌及公開考試模擬練習：21 科原創題連解析、計時模擬、錯題簿、溫習室，免登入、冇廣告，可加到主畫面離線溫習。">
+<meta name="theme-color" content="#0b5563">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="考牌通">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="icons/icon-192.png" alt="" width="38" height="38">
+    <div><strong id="brandName">考牌通</strong><span>ExamPass HK</span></div>
+  </div>
+  <div class="top-actions">
+    <label class="sr" for="langSel">Language</label>
+    <select id="langSel" aria-label="Language">
+      <option value="hant">繁體</option>
+      <option value="hans">简体</option>
+      <option value="en">EN</option>
+    </select>
+    <button id="modeBtn" type="button" aria-pressed="false">一般</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HOME -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <p class="eyebrow" data-i="heroEyebrow">免費・免登入・冇廣告</p>
+      <h1 data-i="heroTitle">香港考牌，逐科練到熟</h1>
+      <p data-i="heroSub">21 科原創練習題，答完即睇解析；計時模擬、錯題重做、進度自動保存。</p>
+      <div class="hero-stats">
+        <div><strong id="statSubjects">21</strong><span data-i="statSubjects">科試卷</span></div>
+        <div><strong id="statQuestions">210</strong><span data-i="statQuestions">條原創題</span></div>
+        <div><strong id="statDone">0</strong><span data-i="statDone">已答題</span></div>
+      </div>
+      <div class="searchrow">
+        <input id="homeSearch" type="search" autocomplete="off">
+        <button class="primary" id="homeSearchBtn" type="button" data-i="search">搜尋</button>
+      </div>
+    </div>
+    <div id="continueBox"></div>
+    <h2 data-i="hotTitle">熱門考牌</h2>
+    <div class="grid" id="hotGrid"></div>
+    <h2 data-i="howTitle">點樣開始備考？</h2>
+    <ol class="steps">
+      <li><strong data-i="step1t">先核對考試範圍</strong><span data-i="step1">去主辦機構確認考綱、題型同時限，列出未熟嘅章節。</span></li>
+      <li><strong data-i="step2t">逐個範圍練習</strong><span data-i="step2">答完讀解析，用一句話講返答案理由；熟習後做計時模擬。</span></li>
+      <li><strong data-i="step3t">隔日重做錯題</strong><span data-i="step3">用錯題簿再試，按失分原因分組集中溫習。</span></li>
+    </ol>
+    <p class="note" data-i="disclaimer">非官方網站：題目為原創練習，唔係 exam dumps；報名、考綱同考試安排以主辦機構最新公布為準。</p>
+  </section>
+
+  <!-- SUBJECTS -->
+  <section class="view" id="view-subjects">
+    <h1 data-i="subjectsTitle">試卷目錄</h1>
+    <div class="filters">
+      <input id="subjSearch" type="search" autocomplete="off">
+      <select id="catSel" aria-label="Category"></select>
+    </div>
+    <div id="subjectList"></div>
+    <p class="note" id="subjEmpty" hidden data-i="empty">搵唔到符合嘅試卷，試下清除搜尋或篩選。</p>
+  </section>
+
+  <!-- STUDY -->
+  <section class="view" id="view-study">
+    <h1 data-i="studyTitle">溫習室</h1>
+    <div class="card">
+      <h2 data-i="todayTitle">今日一小步</h2>
+      <p id="todayTip"></p>
+      <button class="primary" id="todayBtn" type="button" data-i="todayBtn">開始今日練習</button>
+    </div>
+    <div class="card">
+      <h2 data-i="checkTitle">考綱核對清單</h2>
+      <div id="checkList"></div>
+    </div>
+    <div class="card">
+      <h2 data-i="weakTitle">弱項一覽</h2>
+      <div id="weakList"></div>
+    </div>
+    <div class="card">
+      <h2 data-i="logTitle">修訂日誌</h2>
+      <ul class="log">
+        <li><strong>v1.0.0（2026-12-26）</strong><span data-i="log1">公開 PWA 版：21 科共 210 條原創題、計時模擬、錯題簿、三語介面、可加到主畫面離線溫習。</span></li>
+      </ul>
+      <p class="note" data-i="logNote">考綱如有更新，會喺度記錄核實日期同官方來源；未核實嘅消息唔會當事實公布。</p>
+    </div>
+    <div class="card">
+      <h2 data-i="faqTitle">常見問題</h2>
+      <details><summary data-i="faq1q">下次可以接住上次繼續練習嗎？</summary><p data-i="faq1a">可以。進度、錯題同收藏儲存在你部裝置嘅瀏覽器，開返同一裝置即接續。</p></details>
+      <details><summary data-i="faq2q">題目係官方試題嗎？</summary><p data-i="faq2a">唔係。全部係按考綱概念原創嘅練習題，唔係 exam dumps，亦唔保證同真題相同。</p></details>
+      <details><summary data-i="faq3q">邊度查報名同考試安排？</summary><p data-i="faq3a">去返各科主辦機構嘅官方網站查閱；本站只作練習用途，安排以官方公布為準。</p></details>
+      <details><summary data-i="faq4q">離線用到嗎？</summary><p data-i="faq4a">首次開啟需要網絡載入；之後基本版面同題庫可離線使用，進度照樣保存。</p></details>
+    </div>
+  </section>
+
+  <!-- WRONG -->
+  <section class="view" id="view-wrong">
+    <h1 data-i="wrongTitle">錯題簿</h1>
+    <div class="rowbtns">
+      <button class="primary" id="redoWrongBtn" type="button" data-i="redoWrong">重做全部錯題</button>
+      <button id="exportWrongBtn" type="button" data-i="exportWrong">匯出／列印錯題</button>
+    </div>
+    <h2 data-i="wrongListTitle">待重溫錯題</h2>
+    <div id="wrongList"></div>
+    <h2 data-i="bookmarkTitle">收藏題目</h2>
+    <div id="bookmarkList"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="view-settings">
+    <h1 data-i="settingsTitle">設定</h1>
+    <div class="card settings">
+      <label><span data-i="setLang">語言</span>
+        <select id="setLangSel"><option value="hant">繁體中文（香港）</option><option value="hans">简体中文</option><option value="en">English</option></select></label>
+      <label><span data-i="setMode">模式</span>
+        <select id="setModeSel"><option value="general" data-i="general">一般</option><option value="advanced" data-i="advanced">進階</option></select></label>
+      <label><span data-i="setFont">字體大小</span>
+        <select id="fontSel"><option value="normal" data-i="fontNormal">標準</option><option value="large" data-i="fontLarge">大字</option><option value="xlarge" data-i="fontXLarge">特大字</option></select></label>
+      <label class="check"><input type="checkbox" id="contrastChk"><span data-i="setContrast">高對比</span></label>
+      <label class="check"><input type="checkbox" id="motionChk"><span data-i="setMotion">減少動畫</span></label>
+      <p class="note" data-i="qLangNote">介面三語齊全；題庫目前以繁體中文為主，簡體／英文題目分批補上，唔會扮齊全。</p>
+    </div>
+    <div class="card">
+      <h2 data-i="installTitle">加到主畫面（WebApp）</h2>
+      <ol class="steps small">
+        <li><strong>iPhone／iPad Safari</strong><span data-i="installIos">撳「分享」→「加入主畫面」→「加入」，之後撳圖示全屏開啟。</span></li>
+        <li><strong>Android Chrome</strong><span data-i="installAndroid">撳右上角選單 →「安裝應用程式」或「加到主畫面」。</span></li>
+      </ol>
+      <button id="installBtn" type="button" hidden data-i="installBtn">安裝到主畫面</button>
+      <p class="note" data-i="offlineNote">首次開啟需要網絡；載入後基本版面同題庫可離線溫習。進度只存你部裝置，唔上傳、唔追蹤。</p>
+    </div>
+    <div class="card">
+      <h2 data-i="aboutTitle">關於</h2>
+      <p data-i="aboutText">《考牌通 ExamPass HK》（工作名，商標未正式查冊）係免費開源練習工具，任何人可用，冇廣告。非官方網站，同任何主辦機構無關；題目原創，考綱同安排以官方公布為準。</p>
+      <p><a href="https://github.com/matthewksc1219/exampass-hk" target="_blank" rel="noopener">GitHub</a> · <span data-i="version">版本</span> v1.0.0</p>
+      <button id="resetBtn" class="danger" type="button" data-i="reset">清除所有進度</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="view" id="view-quiz">
+    <div class="quiz-head">
+      <button id="quizBack" type="button" data-i="back">← 返回</button>
+      <div><strong id="quizTitle"></strong><span id="quizMeta"></span></div>
+      <div id="quizTimer" class="timer" hidden></div>
+    </div>
+    <div class="progress"><div id="quizBar"></div></div>
+    <div id="quizBody"></div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Main">
+  <button type="button" data-view="home" class="active"><span class="ico">⌂</span><span data-i="tabHome">首頁</span></button>
+  <button type="button" data-view="subjects"><span class="ico">▦</span><span data-i="tabSubjects">試卷</span></button>
+  <button type="button" data-view="study"><span class="ico">✎</span><span data-i="tabStudy">溫習室</span></button>
+  <button type="button" data-view="wrong"><span class="ico">↺</span><span data-i="tabWrong">錯題</span><em id="wrongBadge" hidden>0</em></button>
+  <button type="button" data-view="settings"><span class="ico">⚙</span><span data-i="tabSettings">設定</span></button>
+</nav>
+
+<div id="updateToast" class="toast" hidden>
+  <span data-i="updateText">有新版本可用</span>
+  <button id="updateNow" type="button" data-i="updateNow">立即更新</button>
+  <button id="updateLater" type="button" data-i="updateLater">稍後</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
